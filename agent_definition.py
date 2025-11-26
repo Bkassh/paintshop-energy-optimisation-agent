@@ -4,7 +4,6 @@
 from typing import Dict, Any, List
 import boto3
 import time
-import json
 from strands import Agent, tool
 
 # AWS clients for real data access

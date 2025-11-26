@@ -21,23 +21,31 @@ Intelligent conversational agent for optimizing energy consumption in car manufa
 
 ### Prerequisites
 ```bash
-pip install agentcore-cli
+pip install -r requirements.txt
 aws configure
 ```
 
-### 1. Configure Agent
-```bash
-agentcore configure agentcore_config.yaml
-```
+### 1. Create Knowledge Base (AWS Console)
+1. Go to AWS Bedrock console
+2. Create Knowledge Base with ID: `KB_PAINT_SHOP_DOCS_1234`
+3. Upload documents from `knowledge_base/` folder
 
-### 2. Deploy to AWS
-```bash
-agentcore launch agentcore_config.yaml
-```
+### 2. Deploy Agent (AWS Console)
+1. Go to AWS Bedrock Agents
+2. Create new agent: "PaintshopEnergyAgent"
+3. Use model: `anthropic.claude-3-5-sonnet-20240620-v1:0`
+4. Create action group with Lambda function
+5. Upload `agent_definition.py` as Lambda code
 
 ### 3. Run Streamlit UI
 ```bash
 # Update AGENT_ENDPOINT_URL in streamlit_ui.py with deployed endpoint
+streamlit run streamlit_ui.py
+```
+
+### Alternative: Local Testing
+```bash
+python agent_definition.py
 streamlit run streamlit_ui.py
 ```
 

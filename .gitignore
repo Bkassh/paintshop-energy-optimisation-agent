@@ -1,0 +1,19 @@
+# --- Virtual Environment ---
+venv/
+.venv/
+env/
+.env
+
+# --- Byte-code and Compiled files ---
+*.pyc
+__pycache__/
+
+# --- Operating System Files ---
+.DS_Store # macOS
+*~ # Linux/Unix temporary files
+
+# --- IDE and Editor Files ---
+.ipynb_checkpoints/ # For Jupyter notebook
+.vscode/ # VS Code settings
+.idea/ # PyCharm/IntelliJ settings
+*.sublime-workspace # Sublime Text
